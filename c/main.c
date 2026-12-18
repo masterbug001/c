@@ -7,24 +7,24 @@ int main()
     srand(time(NULL));
 
     int numero_aleatorio = rand() % 100 + 1;
-    printf("Número aleatório entre 1 e 100: %d\n", numero_aleatorio);
+    printf("Random number between 1 and 100: %d\n", numero_aleatorio);
 
-    printf("5 números aleatórios:\n");
+    printf("5 random numbers:\n");
     for (int i = 0; i < 5; i++)
     {
         printf("%d ", rand() % 100);
     }
     printf("\n\n");
 
-    printf("Números entre 1 e 50:\n");
+    printf("Numbers between 1 and 50:\n");
     for (int i = 0; i < 10; i++)
         printf("%d ", rand() % 50 + 1);
     printf("\n");
 
     int dado = rand() % 6 + 1;
-    printf("Resultado do dado: %d\n", dado);
+    printf("Dice result: %d\n", dado);
 
-    printf("Moeda: %s\n", (rand() % 2 == 0) ? "Cara" : "Coroa");
+    printf("Coin: %s\n", (rand() % 2 == 0) ? "Heads" : "Tails");
 
     return 0;
 }
