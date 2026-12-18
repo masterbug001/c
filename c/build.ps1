@@ -1,28 +1,24 @@
-# Caminhos
+# Build Square Race (MinGW gcc + SDL3)
 $SDL = "SDL3-3.4.22/x86_64-w64-mingw32"
 $Output = "output"
 
-# Criar pasta output caso não exista
+# Create the output folder if needed
 New-Item -ItemType Directory -Force -Path $Output | Out-Null
 
-# Compilar
-gcc main.c -o "$Output/main.exe" `
+# Compile every .c file in this folder
+$Sources = Get-ChildItem -Path . -Filter *.c | ForEach-Object { $_.Name }
+gcc $Sources -o "$Output/main.exe" `
     -O2 -Wall -Wextra `
     -I "$SDL/include" `
     -L "$SDL/lib" `
-    -lSDL3
+    -lSDL3 -lm
 
-# Verificar se compilou corretamente
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Erro na compilacao!" -ForegroundColor Red
+    Write-Host "Build failed!" -ForegroundColor Red
     exit 1
 }
 
-# Copiar DLL
-Copy-Item "$SDL/bin/SDL3.dll" "$Output/"
+# Copy the SDL DLL next to the exe
+Copy-Item "$SDL/bin/SDL3.dll" "$Output/" -Force
 
-# Copiar as fases
-New-Item -ItemType Directory -Force -Path "$Output/levels" | Out-Null
-Copy-Item "levels/*.txt" "$Output/levels/" -Force
-
-Write-Host "Compilacao concluida!" -ForegroundColor Green
+Write-Host "Build done! Run output/main.exe" -ForegroundColor Green
